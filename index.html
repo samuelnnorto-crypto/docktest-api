@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Try the Parcel API, inspect a safe retry and run 16 contract checks. Includes a local HTTP server and an OpenAPI 3.1 description."
+    />
+    <title>Docktest · Parcel API</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="ui.css" />
+    <script type="module" src="desk.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./"><img src="mark.svg" alt="" width="35" height="35" />Docktest</a
+        ><span class="project">Parcel API <code>v1</code></span>
+        <div class="spacer"></div>
+        <a href="openapi.json" download>OpenAPI 3.1 ↓</a
+        ><a
+          href="https://github.com/samuelnnorto-crypto/docktest-api"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        ><a id="lang" href="?lang=zh">中文</a>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="sidehead"><strong data-cn="接口目录">Endpoints</strong><span>04</span></div>
+        <nav id="routes"></nav>
+        <div class="extra">
+          <a
+            href="https://github.com/samuelnnorto-crypto/docktest-api/blob/main/docs/retries.md"
+            data-cn="重试指南 ↗"
+            target="_blank"
+            rel="noopener"
+            >Retry guide ↗</a
+          >
+          <button id="checks">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m2 6 3 3 6-6M2 16l3 3 6-6M13 7h9M13 17h9" /></svg
+            ><span data-cn="运行 16 项检查">Run 16 checks</span>
+          </button>
+        </div>
+        <div class="legend">
+          <small data-cn="状态流转">Lifecycle</small>
+          <ol>
+            <li>queued</li>
+            <li>in_transit</li>
+            <li>delivered</li>
+          </ol>
+          <p data-cn="仅 queued 状态可以取消。">Only queued parcels can be cancelled.</p>
+        </div>
+      </aside>
+      <article>
+        <div class="overline">
+          <span id="mode"></span><button type="button" id="reset" data-cn="↺ 重置">↺ Reset</button>
+        </div>
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+        <div class="path"><b id="verb"></b><code id="address"></code></div>
+        <form id="form">
+          <div id="fields"></div>
+          <div class="actions">
+            <button class="primary" type="submit" id="send">
+              <span data-cn="发送请求">Send request</span> <span aria-hidden="true">↗</span></button
+            ><button type="button" id="change"></button>
+          </div>
+        </form>
+        <div class="tip">
+          <span>i</span>
+          <div id="tip"></div>
+        </div>
+      </article>
+      <section class="console" aria-label="HTTP">
+        <div class="panel">
+          <div class="darkhead">
+            <nav id="snippets">
+              <button aria-pressed="true">cURL</button><button>JavaScript</button
+              ><button>Python</button>
+            </nav>
+            <button id="copy" data-cn="复制">Copy</button>
+          </div>
+          <pre id="source"></pre>
+          <div class="local">
+            <div><span data-cn="本地服务">Local server</span> <code>node server.mjs</code></div>
+            <a
+              href="https://github.com/samuelnnorto-crypto/docktest-api#quick-start"
+              target="_blank"
+              rel="noopener"
+              data-cn="使用说明 ↗"
+              >Setup ↗</a
+            >
+          </div>
+        </div>
+        <div class="panel">
+          <div class="darkhead"><strong id="label"></strong><code id="status"></code></div>
+          <div id="meta"></div>
+          <pre id="result"></pre>
+        </div>
+        <div role="status" aria-live="polite" id="message"></div>
+        <div class="history">
+          <strong data-cn="请求记录">Recent requests</strong>
+          <ol id="history"></ol>
+        </div>
+      </section>
+    </main>
+    <footer data-cn="虚构数据 · 公开演示仅在此标签页内运行 · 示例代码连接本地 Node 服务">
+      Fictional data · The hosted sandbox runs in this tab · Code samples target the local Node
+      server
+    </footer>
+    <dialog id="report">
+      <form method="dialog">
+        <h2 data-cn="重试与错误处理">Retries & errors</h2>
+        <button data-cn="关闭">Close ×</button>
+      </form>
+      <p id="summary"></p>
+      <div id="rows"></div>
+    </dialog>
+  </body>
+</html>
